@@ -1307,3 +1307,57 @@ async function goHome() {
 
     selectionView.style.display = "block";
     initBookSelector();
+    requestAnimationFrame(() => {
+        selectionView.classList.add("is-visible");
+    });
+
+    isTurning = false;
+}
+
+
+/* =====================================================
+   12. 로딩 화면
+===================================================== */
+
+async function showLoading(message) {
+    const loadingScreen = document.getElementById("loading-screen");
+    document.getElementById("loading-message").textContent = message;
+    loadingScreen.style.display = "flex";
+    requestAnimationFrame(() => {
+        loadingScreen.classList.add("is-visible");
+    });
+    await wait(120);
+}
+
+async function hideLoading() {
+    const loadingScreen = document.getElementById("loading-screen");
+    loadingScreen.classList.remove("is-visible");
+    await wait(220);
+    loadingScreen.style.display = "none";
+}
+
+
+/* =====================================================
+   13. 키보드 조작
+===================================================== */
+
+window.addEventListener("keydown", event => {
+    if (document.getElementById("viewer-container").style.display !== "flex") {
+        return;
+    }
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        nextSpread();
+    } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        prevSpread();
+    } else if (event.key === "Escape") {
+        goHome();
+    }
+});
+
+</script>
+
+</body>
+</html>

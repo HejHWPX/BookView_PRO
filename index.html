@@ -1,30 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>루원중학교 디지털 도서관</title>
+<title>루원중학교 방송부 설명서</title>
 
 <style>
+@font-face {
+    font-family: 'NoonnuBasicGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noon-2410@1.0/NoonnuBasicGothicRegular.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
 :root {
-    --wall: #fcf8ec;
+    --wall: #f4f8fd;
+    --blue-main: #2563eb;
+    --blue-deep: #1e3a8a;
+    --blue-soft: #dbeafe;
     --gold: #c5a059;
-    --text: #292929;
+    --text: #1e293b;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: 'NoonnuBasicGothic', "Malgun Gothic", sans-serif;
 }
 
 body {
-    font-family: "Malgun Gothic", sans-serif;
-    background: var(--wall);
+    font-family: 'NoonnuBasicGothic', "Malgun Gothic", sans-serif;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 48%, #dbeafe 100%);
     color: var(--text);
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* 부드러운 페이드 전환 효과 */
+.fade-view {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.fade-view.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* =========================
@@ -38,88 +61,112 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f0f4f9;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 50%, #bfdbfe 100%);
     padding: 20px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#login-screen.is-hiding {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .login-card {
     width: 100%;
     max-width: 450px;
     min-height: 480px;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
     border-radius: 28px;
     padding: 42px;
-    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    box-shadow: 0 12px 32px rgba(30, 58, 138, 0.12);
+    border: 1px solid rgba(147, 197, 253, 0.5);
 }
 
 .login-brand {
     font-size: 25px;
     font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #3c4043;
+    letter-spacing: -1px;
+    color: #1e3a8a;
     margin-bottom: 35px;
 }
 
 .login-brand span {
-    color: #4285f4;
+    color: #2563eb;
 }
 
 .login-card h1 {
     font-size: 25px;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 12px;
+    color: #0f172a;
 }
 
 .login-description {
     font-size: 14px;
     line-height: 1.7;
-    color: #5f6368;
+    color: #475569;
     margin-bottom: 35px;
 }
 
 .login-input {
     width: 100%;
     height: 55px;
-    border: 1px solid #dadce0;
-    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     padding: 0 14px;
     font-size: 16px;
     outline: none;
     margin-bottom: 14px;
-    background: white;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .login-input:focus {
-    border: 2px solid #4285f4;
+    border: 2px solid #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .login-button {
     width: 100%;
     height: 48px;
     border: none;
-    border-radius: 6px;
-    background: #1a73e8;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
     color: white;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
     margin-top: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .login-button:hover {
-    background: #1765cc;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+}
+
+.login-button:active {
+    transform: translateY(1px);
 }
 
 .pin-button {
     width: 100%;
     border: none;
     background: transparent;
-    color: #1a73e8;
+    color: #1d4ed8;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
     margin-top: 25px;
     text-align: left;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.pin-button:hover {
+    color: #1e3a8a;
+    opacity: 0.85;
 }
 
 .login-error {
@@ -131,8 +178,59 @@ body {
 
 .login-footer {
     margin-top: 35px;
-    color: #777;
-    font-size: 11px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================
+   로비 헤더 & 액자 선택
+========================= */
+
+#selection-view {
+    min-height: 100vh;
+    padding: 36px 24px 60px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(147, 197, 253, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
+        linear-gradient(180deg, #e8f2ff 0%, #ffffff 55%, #dbeafe 100%);
+}
+
+.lobby-header {
+    max-width: 1100px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.lobby-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(147, 197, 253, 0.7);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+    backdrop-filter: blur(6px);
+}
+
+.school-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(15, 43, 91, 0.18));
+}
+
+.lobby-header h1 {
+    font-size: clamp(22px, 3.2vw, 32px);
+    color: #1e3a8a;
+    letter-spacing: -0.5px;
+}
+
+.lobby-header p {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #334155;
 }
 
 #book-selector {
@@ -148,29 +246,45 @@ body {
     width: 100%;
     max-width: 200px;
     padding: 12px 12px 25px;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     border: 4px solid var(--gold);
-    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.14);
     cursor: pointer;
-    transition: .25s;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.book-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 35px rgba(0,0,0,.35);
+.book-card.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.book-card.is-ready:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 35px rgba(37, 99, 235, 0.24);
+    border-color: #2563eb;
+}
+
+.book-card.is-selecting {
+    transform: scale(0.96);
+    opacity: 0.72;
 }
 
 .book-card img {
     width: 100%;
     aspect-ratio: 1 / 1.414;
     object-fit: cover;
-    background: #eee;
+    background: #eff6ff;
+    border-radius: 2px;
 }
 
 .book-card-title {
     text-align: center;
     padding-top: 13px;
     font-weight: bold;
+    color: #1e293b;
 }
 
 /* =========================
@@ -182,17 +296,23 @@ body {
     position: fixed;
     inset: 0;
     z-index: 4000;
-    background: rgba(252,248,236,.97);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.96), rgba(255, 255, 255, 0.96));
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+#loading-screen.is-visible {
+    opacity: 1;
 }
 
 .spinner {
     width: 48px;
     height: 48px;
-    border: 5px solid #ddd;
-    border-top-color: var(--gold);
+    border: 5px solid #dbeafe;
+    border-top-color: #2563eb;
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin-bottom: 15px;
@@ -214,7 +334,14 @@ body {
     flex-direction: column;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at center, #555 0%, #292929 65%, #151515 100%);
+        radial-gradient(circle at 50% 20%, rgba(147, 197, 253, 0.35) 0%, transparent 55%),
+        linear-gradient(155deg, #1e3a8a 0%, #1d4ed8 38%, #e0f2fe 78%, #ffffff 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+#viewer-container.is-visible {
+    opacity: 1;
 }
 
 .viewer-header {
@@ -224,9 +351,10 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0 25px;
-    background: #fdfbf7;
-    border-bottom: 2px solid #ddd5c8;
-    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #bfdbfe;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.12);
     z-index: 20;
 }
 
@@ -235,24 +363,31 @@ body {
     align-items: center;
     gap: 7px;
     padding: 8px 14px;
-    border: 2px solid #5a4a35;
-    border-radius: 6px;
-    background: linear-gradient(#fff, #eee5d7);
-    color: #3b2f2f;
+    border: 2px solid #1e40af;
+    border-radius: 7px;
+    background: linear-gradient(#ffffff, #eff6ff);
+    color: #1e3a8a;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 3px 0 #5a4a35;
+    box-shadow: 0 3px 0 #1e40af;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.retro-btn:hover {
+    background: linear-gradient(#ffffff, #dbeafe);
+    transform: translateY(-1px);
 }
 
 .retro-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #5a4a35;
+    box-shadow: 0 1px 0 #1e40af;
 }
 
 #page-indicator {
     font-weight: bold;
-    color: #3b2f2f;
+    color: #1e3a8a;
     font-size: 15px;
+    transition: opacity 0.22s ease;
 }
 
 .viewer-controls {
@@ -266,6 +401,7 @@ body {
     text-align: center;
     font-size: 13px;
     font-weight: bold;
+    color: #1e3a8a;
 }
 
 .viewer-stage {
@@ -287,8 +423,8 @@ body {
 .book-stage-inner {
     position: relative;
     transform-origin: center center;
-    transition: transform .25s ease;
-    filter: drop-shadow(0 20px 25px rgba(0,0,0,.48));
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.35));
     isolation: isolate;
 }
 
@@ -301,12 +437,12 @@ body {
     bottom: -5px;
     left: 5px;
     right: -7px;
-    background: #eeeae2;
-    border: 1px solid #c9c2b7;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
     box-shadow:
-        2px 2px 0 #d9d3c9,
-        4px 4px 0 #c8c2b8,
-        6px 6px 0 #aaa49a;
+        2px 2px 0 #e2e8f0,
+        4px 4px 0 #cbd5e1,
+        6px 6px 0 #94a3b8;
 }
 
 .book-stage-inner::after {
@@ -314,11 +450,11 @@ body {
     bottom: -9px;
     left: 9px;
     right: -11px;
-    background: #e5dfd5;
+    background: #e2e8f0;
 }
 
 /* =========================
-   펼친 페이지
+   펼친 페이지 + 페이드 효과
 ========================= */
 
 .pages-spread {
@@ -326,8 +462,15 @@ body {
     display: flex;
     position: relative;
     background: white;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.2);
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.16);
     transform-style: preserve-3d;
+    opacity: 1;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.pages-spread.is-fading {
+    opacity: 0;
+    transform: scale(0.992);
 }
 
 .page-pane {
@@ -346,14 +489,6 @@ body {
     object-fit: fill;
     user-select: none;
     -webkit-user-drag: none;
-}
-
-.page-pane:first-child {
-    box-shadow: inset -12px 0 20px -18px rgba(0,0,0,.8);
-}
-
-.page-pane:last-child {
-    box-shadow: inset 12px 0 20px -18px rgba(0,0,0,.8);
 }
 
 /* =========================
@@ -386,7 +521,6 @@ body {
     filter: blur(1px);
 }
 
-/* 중앙의 얇은 제본선 */
 .book-center-shadow::before {
     content: "";
     position: absolute;
@@ -395,16 +529,13 @@ body {
     left: 50%;
     width: 1px;
     transform: translateX(-50%);
-
-    background: rgba(65, 55, 45, 0.16);
+    background: rgba(30, 58, 138, 0.16);
 }
 
-/* 위아래 종이의 자연스러운 음영 */
 .book-center-shadow::after {
     content: "";
     position: absolute;
     inset: 0;
-
     background: linear-gradient(
         to bottom,
         rgba(0,0,0,0.035),
@@ -414,49 +545,12 @@ body {
     );
 }
 
-/* 왼쪽 페이지 제본선 음영 */
 .page-pane:first-child {
     box-shadow: inset -18px 0 22px -20px rgba(0,0,0,0.38);
 }
 
-/* 오른쪽 페이지 제본선 음영 */
 .page-pane:last-child {
     box-shadow: inset 18px 0 22px -20px rgba(0,0,0,0.38);
-}
-
-/* =====================================================
-   8. 즉시 페이지 이동 (애니메이션 제거)
-===================================================== */
-
-function turnPage(direction) {
-
-    if (isTurning || currentBookId === null) return;
-
-    const maxSpread = Math.ceil(currentPages.length / 2);
-
-    if (direction === "next") {
-
-        if (currentSpreadIndex >= maxSpread) return;
-
-        currentSpreadIndex++;
-
-    } else if (direction === "prev") {
-
-        if (currentSpreadIndex <= 0) return;
-
-        currentSpreadIndex--;
-
-    }
-
-    renderSpread();
-}
-
-function nextSpread() {
-    turnPage("next");
-}
-
-function prevSpread() {
-    turnPage("prev");
 }
 
 /* =========================
@@ -471,10 +565,12 @@ function prevSpread() {
     width: 55px;
     height: 95px;
     border: none;
-    background: transparent;
-    color: #eee;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #1e3a8a;
     cursor: pointer;
-    transition: .2s;
+    backdrop-filter: blur(4px);
+    transition: opacity 0.22s ease, background 0.22s ease, transform 0.22s ease, color 0.22s ease;
 }
 
 .page-arrow svg {
@@ -487,13 +583,14 @@ function prevSpread() {
     stroke-linejoin: round;
 }
 
-.page-arrow:hover {
-    color: white;
-    background: rgba(255,255,255,.1);
+.page-arrow:hover:not(:disabled) {
+    color: #ffffff;
+    background: rgba(37, 99, 235, 0.78);
+    transform: translateY(-50%) scale(1.04);
 }
 
 .page-arrow:disabled {
-    opacity: .2;
+    opacity: 0.2;
     cursor: default;
 }
 
@@ -540,8 +637,12 @@ function prevSpread() {
     .login-card {
         padding: 30px 25px;
     }
-}
 
+    .school-logo {
+        width: 38px;
+        height: 38px;
+    }
+}
 </style>
 </head>
 
@@ -615,16 +716,26 @@ function prevSpread() {
     </div>
 </div>
 
-<div class="spotlight"></div>
-
 <!-- =========================
      로비
 ========================= -->
 
-<div id="selection-view" style="display:none">
+<div id="selection-view" class="fade-view" style="display:none">
 
     <header class="lobby-header">
-        <h1>갤러리 설명서 보관소</h1>
+        <div class="lobby-title-wrap">
+            <svg class="school-logo" viewBox="0 0 120 120" aria-label="인천루원중학교 로고">
+                <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#0f2b5b" stroke-width="8"/>
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+                <path d="M28 52 L60 28 L92 52" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 58 L60 40 L84 58" fill="none" stroke="#166534" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="60" cy="54" r="6.5" fill="#ea580c"/>
+                <path d="M51 82 Q60 64 69 82" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M30 86 Q45 78 60 86 Q75 78 90 86" fill="none" stroke="#0f2b5b" stroke-width="4.5" stroke-linecap="round"/>
+                <text x="60" y="103" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f2b5b">LUWON</text>
+            </svg>
+            <h1>루원중학교 방송부 설명서</h1>
+        </div>
         <p>보실 설명서 액자를 선택해주세요.</p>
     </header>
 
@@ -718,26 +829,17 @@ function prevSpread() {
    1. 기본 설정
 ===================================================== */
 
-// GitHub 저장소 설정
 const GITHUB_OWNER = "HejHWPX";
 const GITHUB_REPO = "BookView_PRO";
 const GITHUB_BRANCH = "main";
 
-// 이미지 폴더 구조
-// book_1/book_1_1.png
-// book_1/book_1_2.png
-// book_2/book_2_1.png
-
 const BOOK_COUNT = 6;
 
-// 로그인 코드
 const PASSWORD_CODE = "Luwon_LBS";
 const PIN_CODE = "20230301";
 
-// 페이지 넘김 시간
-const FLIP_DURATION = 650;
+const FADE_DURATION = 260;
 
-// 확대 범위
 const MIN_ZOOM = 0.75;
 const MAX_ZOOM = 2.5;
 
@@ -756,6 +858,8 @@ let currentCover = "";
 let isTurning = false;
 
 const bookCache = {};
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 
 /* =====================================================
@@ -805,9 +909,18 @@ function showLoginError() {
         "인증 코드가 올바르지 않습니다. 다시 확인해주세요.";
 }
 
-function enterLibrary() {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("selection-view").style.display = "block";
+async function enterLibrary() {
+    const loginScreen = document.getElementById("login-screen");
+    const selectionView = document.getElementById("selection-view");
+
+    loginScreen.classList.add("is-hiding");
+    await wait(320);
+    loginScreen.style.display = "none";
+
+    selectionView.style.display = "block";
+    requestAnimationFrame(() => {
+        selectionView.classList.add("is-visible");
+    });
 
     initBookSelector();
 }
@@ -830,26 +943,20 @@ function getGitHubDirectory(bookId) {
 }
 
 function getGitHubAPI(bookId) {
-
     const folder = getGitHubDirectory(bookId);
-
     return `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${folder}?ref=${GITHUB_BRANCH}`;
 }
 
 function getRawURL(path) {
-
     return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${path}`;
 }
 
 async function loadBookImages(bookId) {
-
-    // 이미 불러온 책은 캐시 사용
     if (bookCache[bookId]) {
         return bookCache[bookId];
     }
 
     const folder = getGitHubDirectory(bookId);
-
     const response = await fetch(getGitHubAPI(bookId));
 
     if (!response.ok) {
@@ -864,13 +971,11 @@ async function loadBookImages(bookId) {
         throw new Error("GitHub 폴더 구조를 확인해주세요.");
     }
 
-    // 해당 책의 표지
     const coverFile = files.find(file =>
         file.type === "file" &&
         file.name === `book_cover_${bookId}.png`
     );
 
-    // 페이지 이미지 자동 인식
     const pageRegex = new RegExp(
         `^book_${bookId}_(\\d+)\\.(png|jpg|jpeg|webp)$`,
         "i"
@@ -880,19 +985,16 @@ async function loadBookImages(bookId) {
         .filter(file => file.type === "file")
         .map(file => {
             const match = file.name.match(pageRegex);
-
             if (!match) return null;
 
             return {
                 number: Number(match[1]),
-                url: file.download_url ||
-                    getRawURL(`${folder}/${file.name}`)
+                url: file.download_url || getRawURL(`${folder}/${file.name}`)
             };
         })
         .filter(Boolean)
         .sort((a, b) => a.number - b.number);
 
-    // 중복 페이지 번호 제거
     const uniquePages = [];
     const usedNumbers = new Set();
 
@@ -905,14 +1007,12 @@ async function loadBookImages(bookId) {
 
     const result = {
         cover: coverFile
-            ? coverFile.download_url ||
-              getRawURL(`${folder}/${coverFile.name}`)
+            ? coverFile.download_url || getRawURL(`${folder}/${coverFile.name}`)
             : null,
         pages: uniquePages
     };
 
     bookCache[bookId] = result;
-
     return result;
 }
 
@@ -922,22 +1022,15 @@ async function loadBookImages(bookId) {
 ===================================================== */
 
 function initBookSelector() {
-
     const selector = document.getElementById("book-selector");
-
     selector.innerHTML = "";
 
     for (let id = 1; id <= BOOK_COUNT; id++) {
-
         const card = document.createElement("div");
         card.className = "book-card";
 
         const img = document.createElement("img");
-
-        img.src = getRawURL(
-            `book_${id}/book_cover_${id}.png`
-        );
-
+        img.src = getRawURL(`book_${id}/book_cover_${id}.png`);
         img.alt = `설명서 책 ${id}`;
 
         img.onerror = () => {
@@ -947,11 +1040,11 @@ function initBookSelector() {
                 encodeURIComponent(`
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="300" height="420">
-                    <rect width="100%" height="100%" fill="#eee8dd"/>
+                    <rect width="100%" height="100%" fill="#eff6ff"/>
                     <text x="50%" y="50%"
                         text-anchor="middle"
                         dominant-baseline="middle"
-                        fill="#777" font-size="20">
+                        fill="#1e40af" font-size="20">
                         표지 준비중
                     </text>
                 </svg>
@@ -959,37 +1052,41 @@ function initBookSelector() {
         };
 
         const title = document.createElement("div");
-
         title.className = "book-card-title";
         title.textContent = `설명서 책 ${id}`;
 
         card.append(img, title);
-
-        card.onclick = () => loadBook(id);
+        card.onclick = () => loadBook(id, card);
 
         selector.appendChild(card);
+
+        setTimeout(() => {
+            card.classList.add("is-ready");
+        }, id * 65);
     }
 }
 
 
 /* =====================================================
-   6. 책 불러오기
+   6. 책 불러오기 (페이드 전환)
 ===================================================== */
 
-async function loadBook(bookId) {
-
+async function loadBook(bookId, cardElement = null) {
     if (isTurning) return;
 
+    isTurning = true;
     currentBookId = bookId;
 
-    showLoading("설명서 페이지를 검색하고 있습니다...");
+    if (cardElement) {
+        cardElement.classList.add("is-selecting");
+    }
+
+    await showLoading("설명서 페이지를 검색하고 있습니다...");
 
     try {
-
         const data = await loadBookImages(bookId);
 
         currentCover = data.cover;
-
         currentPages = data.pages;
 
         if (!currentCover && currentPages.length === 0) {
@@ -999,16 +1096,21 @@ async function loadBook(bookId) {
         currentSpreadIndex = 0;
         currentZoom = 1;
 
-        document.getElementById("selection-view").style.display = "none";
+        const selectionView = document.getElementById("selection-view");
+        const viewerContainer = document.getElementById("viewer-container");
 
-        document.getElementById("viewer-container").style.display = "flex";
+        selectionView.classList.remove("is-visible");
+        await wait(240);
+        selectionView.style.display = "none";
 
+        viewerContainer.style.display = "flex";
         updateZoomStyle();
-
         renderSpread();
 
+        requestAnimationFrame(() => {
+            viewerContainer.classList.add("is-visible");
+        });
     } catch (error) {
-
         alert(
             "책을 불러오는 중 오류가 발생했습니다.\n\n" +
             error.message +
@@ -1016,11 +1118,13 @@ async function loadBook(bookId) {
         );
 
         currentBookId = null;
-
+        if (cardElement) {
+            cardElement.classList.remove("is-selecting");
+        }
     } finally {
-
-        hideLoading();
-
+        await hideLoading();
+        isTurning = false;
+        updateNavigation();
     }
 }
 
@@ -1029,26 +1133,13 @@ async function loadBook(bookId) {
    7. 이미지 렌더링
 ===================================================== */
 
-function getPageURL(pageNumber) {
-
-    const page = currentPages.find(
-        item => item.number === pageNumber
-    );
-
-    return page ? page.url : null;
-}
-
 function setImage(img, url, alt) {
-
     img.onerror = null;
 
     if (url) {
-
         img.src = url;
         img.alt = alt;
-
     } else {
-
         img.src =
             "data:image/svg+xml;charset=UTF-8," +
             encodeURIComponent(`
@@ -1057,27 +1148,20 @@ function setImage(img, url, alt) {
                 <rect width="100%" height="100%" fill="#fff"/>
             </svg>
             `);
-
         img.alt = "빈 페이지";
     }
 }
 
 function renderSpread() {
-
     const leftImg = document.getElementById("left-page-img");
     const rightImg = document.getElementById("right-page-img");
-
     const indicator = document.getElementById("page-indicator");
 
     if (currentSpreadIndex === 0) {
-
         setImage(leftImg, currentCover, "책 표지");
         setImage(rightImg, null, "빈 페이지");
-
         indicator.textContent = "표지";
-
     } else {
-
         const leftPosition = (currentSpreadIndex - 1) * 2;
         const rightPosition = leftPosition + 1;
 
@@ -1097,17 +1181,10 @@ function renderSpread() {
         );
 
         if (rightPage) {
-
-            indicator.textContent =
-                `${leftPage.number}–${rightPage.number}페이지`;
-
+            indicator.textContent = `${leftPage.number}–${rightPage.number}페이지`;
         } else if (leftPage) {
-
-            indicator.textContent =
-                `${leftPage.number}페이지`;
-
+            indicator.textContent = `${leftPage.number}페이지`;
         }
-
     }
 
     updateNavigation();
@@ -1115,60 +1192,27 @@ function renderSpread() {
 
 
 /* =====================================================
-   8. 페이지 넘김 애니메이션
+   8. 페이지 이동 (부드러운 페이드 전환)
 ===================================================== */
 
-function createFlipSheet(direction) {
-
-    const spread = document.getElementById("pages-spread");
-
-    const leftImg = document.getElementById("left-page-img");
-    const rightImg = document.getElementById("right-page-img");
-
-    const sheet = document.createElement("div");
-
-    sheet.className =
-        `flip-sheet ${direction}`;
-
-    const image = direction === "next"
-        ? rightImg
-        : leftImg;
-
-    // 기존 페이지를 넘기는 종이의 앞면에 표시
-    if (image.src) {
-
-        sheet.style.backgroundImage =
-            `url("${image.src}")`;
-
-        sheet.style.backgroundSize = "100% 100%";
-
-    }
-
-    spread.appendChild(sheet);
-
-    return sheet;
-}
-
 async function turnPage(direction) {
-
     if (isTurning || currentBookId === null) return;
 
     const maxSpread = Math.ceil(currentPages.length / 2);
 
-    if (direction === "next" &&
-        currentSpreadIndex >= maxSpread) return;
-
-    if (direction === "prev" &&
-        currentSpreadIndex <= 0) return;
+    if (direction === "next" && currentSpreadIndex >= maxSpread) return;
+    if (direction === "prev" && currentSpreadIndex <= 0) return;
 
     isTurning = true;
+    updateNavigation();
 
-    const sheet = createFlipSheet(direction);
+    const spread = document.getElementById("pages-spread");
+    const indicator = document.getElementById("page-indicator");
 
-    // 종이 회전 애니메이션
-    await new Promise(resolve => {
-        setTimeout(resolve, FLIP_DURATION);
-    });
+    spread.classList.add("is-fading");
+    indicator.style.opacity = "0.25";
+
+    await wait(FADE_DURATION);
 
     if (direction === "next") {
         currentSpreadIndex++;
@@ -1176,12 +1220,16 @@ async function turnPage(direction) {
         currentSpreadIndex--;
     }
 
-    sheet.remove();
-
     renderSpread();
 
-    isTurning = false;
+    requestAnimationFrame(() => {
+        spread.classList.remove("is-fading");
+        indicator.style.opacity = "1";
+    });
 
+    await wait(FADE_DURATION);
+
+    isTurning = false;
     updateNavigation();
 }
 
@@ -1199,7 +1247,6 @@ function prevSpread() {
 ===================================================== */
 
 function updateNavigation() {
-
     const maxSpread = Math.ceil(currentPages.length / 2);
 
     document.getElementById("prev-arrow").disabled =
@@ -1215,31 +1262,18 @@ function updateNavigation() {
 ===================================================== */
 
 function zoomIn() {
-
     if (currentZoom >= MAX_ZOOM) return;
-
-    currentZoom = Math.min(
-        MAX_ZOOM,
-        +(currentZoom + .25).toFixed(2)
-    );
-
+    currentZoom = Math.min(MAX_ZOOM, +(currentZoom + 0.25).toFixed(2));
     updateZoomStyle();
 }
 
 function zoomOut() {
-
     if (currentZoom <= MIN_ZOOM) return;
-
-    currentZoom = Math.max(
-        MIN_ZOOM,
-        +(currentZoom - .25).toFixed(2)
-    );
-
+    currentZoom = Math.max(MIN_ZOOM, +(currentZoom - 0.25).toFixed(2));
     updateZoomStyle();
 }
 
 function updateZoomStyle() {
-
     document.getElementById("book-stage-inner")
         .style.transform = `scale(${currentZoom})`;
 
@@ -1249,77 +1283,27 @@ function updateZoomStyle() {
 
 
 /* =====================================================
-   11. 로비 복귀
+   11. 로비 복귀 (페이드 전환)
 ===================================================== */
 
-function goHome() {
-
+async function goHome() {
     if (isTurning) return;
 
-    document.getElementById("viewer-container").style.display = "none";
+    isTurning = true;
 
-    document.getElementById("selection-view").style.display = "block";
+    const viewerContainer = document.getElementById("viewer-container");
+    const selectionView = document.getElementById("selection-view");
+
+    viewerContainer.classList.remove("is-visible");
+    await wait(280);
+    viewerContainer.style.display = "none";
 
     currentBookId = null;
     currentPages = [];
     currentCover = "";
     currentSpreadIndex = 0;
     currentZoom = 1;
-
     updateZoomStyle();
-}
 
-
-/* =====================================================
-   12. 로딩 화면
-===================================================== */
-
-function showLoading(message) {
-
-    document.getElementById("loading-message")
-        .textContent = message;
-
-    document.getElementById("loading-screen")
-        .style.display = "flex";
-}
-
-function hideLoading() {
-
-    document.getElementById("loading-screen")
-        .style.display = "none";
-}
-
-
-/* =====================================================
-   13. 키보드 조작
-===================================================== */
-
-window.addEventListener("keydown", event => {
-
-    if (
-        document.getElementById("viewer-container")
-            .style.display !== "flex"
-    ) return;
-
-    if (event.key === "ArrowRight") {
-
-        event.preventDefault();
-        nextSpread();
-
-    } else if (event.key === "ArrowLeft") {
-
-        event.preventDefault();
-        prevSpread();
-
-    } else if (event.key === "Escape") {
-
-        goHome();
-
-    }
-
-});
-
-</script>
-
-</body>
-</html>
+    selectionView.style.display = "block";
+    initBookSelector();

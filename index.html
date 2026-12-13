@@ -217,8 +217,12 @@ body {
 .school-logo {
     width: 48px;
     height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
     flex-shrink: 0;
-    filter: drop-shadow(0 2px 6px rgba(15, 43, 91, 0.18));
+    box-shadow: 0 2px 6px rgba(15, 43, 91, 0.16);
 }
 
 .lobby-header h1 {
@@ -724,16 +728,11 @@ body {
 
     <header class="lobby-header">
         <div class="lobby-title-wrap">
-            <svg class="school-logo" viewBox="0 0 120 120" aria-label="인천루원중학교 로고">
-                <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#0f2b5b" stroke-width="8"/>
-                <circle cx="60" cy="60" r="42" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-                <path d="M28 52 L60 28 L92 52" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M36 58 L60 40 L84 58" fill="none" stroke="#166534" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="54" r="6.5" fill="#ea580c"/>
-                <path d="M51 82 Q60 64 69 82" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
-                <path d="M30 86 Q45 78 60 86 Q75 78 90 86" fill="none" stroke="#0f2b5b" stroke-width="4.5" stroke-linecap="round"/>
-                <text x="60" y="103" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f2b5b">LUWON</text>
-            </svg>
+            <img
+                class="school-logo"
+                src="https://i.namu.wiki/i/FXn_ojYdZu22gy7O0hPBx72sQphDHa-2MYycajHj36J9AJXiyTESEzHEFBPF7ax5bMhbsmkuYb1e1KUTqVBMag.webp"
+                alt="인천루원중학교 로고"
+            >
             <h1>루원중학교 방송부 설명서</h1>
         </div>
         <p>보실 설명서 액자를 선택해주세요.</p>
